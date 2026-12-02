@@ -670,15 +670,14 @@ async function startServer(): Promise<void> {
       createdAt: new Date().toISOString(),
     };
     wallpapers.push(newItem);
-    await saveWallpapers();
-    return c.json(newItem, 201);
+    saveWallpapers();
+    return res.status(201).json(newItem);
   } catch (e) {
-    return c.json({ error: String(e) }, 500);
+    return res.status(500).json({ error: String(e) });
   }
 });
 
-app.get("/", (c) => c.text("OK"));
+app.get("/", (req, res) => res.send("OK"));
 
 const port = Number(process.env.PORT || 3000);
-Bun.serve({ fetch: app.fetch, port });
-console.log(`Listening on ${port}`);
+app.listen(port, () => console.log(`Listening on ${port}`));
