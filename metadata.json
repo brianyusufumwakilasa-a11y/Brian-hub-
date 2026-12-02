@@ -1,0 +1,6 @@
+{
+  "name": "BRIAN HUB",
+  "description": "BRIAN HUB — Modern dark-themed mobile wallpaper studio with trending HD backgrounds, live video wallpapers, named wallpapers, and creator management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
