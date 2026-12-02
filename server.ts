@@ -666,4 +666,19 @@ async function startServer(): Promise<void> {
         isLive: isLiveUpload || videoPicked,
         mediaType: videoPicked ? 'video' : 'image',
         url: `/uploads/${req.file.filename}`,
-        palette: ['#09090B', '#10B981', 
+        palette: ['#09090B', '#10B981'],
+      createdAt: new Date().toISOString(),
+    };
+    wallpapers.push(newItem);
+    await saveWallpapers();
+    return c.json(newItem, 201);
+  } catch (e) {
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
+app.get("/", (c) => c.text("OK"));
+
+const port = Number(process.env.PORT || 3000);
+Bun.serve({ fetch: app.fetch, port });
+console.log(`Listening on ${port}`);
